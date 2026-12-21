@@ -23,6 +23,37 @@ export class ProductsService {
     },
   };
 
+  private normalizeText(text: string): string {
+    return text
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim();
+  }
+
+  private buildSearchVariants(rawTerm: string): string[] {
+    const clean = rawTerm.trim();
+    const norm = this.normalizeText(clean);
+    const variants = new Set<string>([clean, norm]);
+
+    const words = norm.split(/\s+/).filter(Boolean);
+    for (const word of words) {
+      variants.add(word);
+
+      if (word.endsWith('es') && word.length > 4) {
+        variants.add(word.slice(0, -2));
+        variants.add(word.slice(0, -1));
+      } else if (word.endsWith('s') && word.length > 3) {
+        variants.add(word.slice(0, -1));
+      } else if (word.length >= 3) {
+        variants.add(`${word}s`);
+        variants.add(`${word}es`);
+      }
+    }
+
+    return Array.from(variants).filter((v) => v.length >= 2);
+  }
+
   async findAll(query: GetProductsDto) {
     const page = query.page ?? 1;
     const limit = query.limit ?? 12;
@@ -34,11 +65,12 @@ export class ProductsService {
     };
 
     if (query.search?.trim()) {
-      const term = query.search.trim();
-      where.OR = [
-        { name: { contains: term, mode: 'insensitive' } },
-        { sku: { contains: term, mode: 'insensitive' } },
-      ];
+      const variants = this.buildSearchVariants(query.search.trim());
+      where.OR = variants.flatMap((v) => [
+        { name: { contains: v, mode: 'insensitive' as const } },
+        { sku: { contains: v, mode: 'insensitive' as const } },
+        { description: { contains: v, mode: 'insensitive' as const } },
+      ]);
     }
 
     if (query.category?.trim()) {
@@ -55,10 +87,16 @@ export class ProductsService {
     }
 
     if (query.species?.trim()) {
+      const rawSpecies = this.normalizeText(query.species.trim());
+      const speciesSlugs =
+        rawSpecies === 'cunicos' || rawSpecies === 'cunicolas'
+          ? ['cunicos', 'cunicolas']
+          : [query.species.trim()];
+
       where.productSpecies = {
         some: {
           species: {
-            slug: query.species.trim(),
+            slug: { in: speciesSlugs },
           },
         },
       };

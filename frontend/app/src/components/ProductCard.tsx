@@ -47,7 +47,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <p className="text-xs font-bold uppercase tracking-wider text-[var(--accent-papaya)]">
             {brandName}
           </p>
-          <h3 className="mt-1 line-clamp-2 text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--brand-klein)] dark:group-hover:text-[#ff9d66]">
+          <h3 className="mt-1 line-clamp-2 text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--brand-klein)] dark:group-hover:text-[var(--accent-papaya-hover)]">
             {product.name}
           </h3>
         </div>

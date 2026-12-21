@@ -42,8 +42,9 @@ const MAP_EMBED_SRC =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2047.2903843994573!2d-98.28010870336172!3d18.33362343742467!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85cf1730307a8bbf%3A0x9c8894c5e99de724!2sVeterinaria%20Tehuitzingo!5e0!3m2!1ses-419!2smx!4v1797026629379!5m2!1ses-419!2smx";
 
 const businessHours = [
-  { days: "Lunes a viernes", hours: "08:00 – 19:00" },
-  { days: "Sábado y Domingo", hours: "08:30 – 16:00" },
+  { days: "Lunes a viernes", hours: "08:30 – 18:30" },
+  { days: "Sábado", hours: "08:30 – 18:00" },
+  { days: "Domingo", hours: "08:30 – 17:00" },
 ];
 
 const heroTabs = [
@@ -328,7 +329,7 @@ export function HomeShowcase({
                         <ul className="space-y-1.5 text-sm font-medium text-white/95">
                           {tab.highlights.map((item) => (
                             <li key={item} className="flex items-center gap-2">
-                              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#ff9d66]" />
+                              <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--accent-papaya)]" />
                               <span>{item}</span>
                             </li>
                           ))}
@@ -361,7 +362,7 @@ export function HomeShowcase({
                               href={card.href}
                               className="rounded-xl border border-white/25 bg-black/30 px-3 py-2.5 text-xs font-bold text-white backdrop-blur-sm transition-colors hover:border-[#ff9d66] hover:bg-black/45"
                             >
-                              <PackageCheck className="mb-1 h-4 w-4 text-[#ff9d66]" />
+                              <PackageCheck className="mb-1 h-4 w-4 text-[var(--accent-papaya)]" />
                               {card.label}
                             </Link>
                           ))}
@@ -468,6 +469,7 @@ export function HomeShowcase({
                     src={bgImage}
                     alt={cat.name}
                     fill
+                    loading={idx === 2 || cat.slug === "medicamentos-veterinarios" ? "eager" : "lazy"}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -478,7 +480,7 @@ export function HomeShowcase({
                     <h3 className="text-lg font-bold leading-snug text-white">
                       {cat.name}
                     </h3>
-                    <p className="text-xs font-semibold text-[#ff9d66] group-hover:underline">
+                    <p className="text-xs font-semibold text-[var(--accent-papaya)] group-hover:underline">
                       Explorar categoría →
                     </p>
                   </div>
@@ -571,7 +573,7 @@ export function HomeShowcase({
               Ve directo a la sección que necesites consultar
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--brand-klein)] dark:text-[#ff9d66]">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--brand-klein)] dark:text-[var(--accent-papaya)]">
             <Warehouse className="h-4 w-4" /> Agropecuaria Tehuitzingo
           </span>
         </div>
@@ -666,14 +668,14 @@ export function HomeShowcase({
             <div className="space-y-5">
               <div className="flex items-start gap-3">
                 <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-klein)] text-white">
-                  <MapPin className="h-4 w-4 text-[#ff9d66]" />
+                  <MapPin className="h-4 w-4 text-[var(--accent-papaya)]" />
                 </span>
                 <div>
                   <h3 className="text-sm font-bold text-[var(--text-primary)]">
                     Dirección de referencia
                   </h3>
                   <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
-                    Tehuitzingo, Puebla, México - Al lado del OXXO
+                    Tehuitzingo, Puebla, México - Entre el OXXO y Mi Super Rosy
                   </p>
                 </div>
               </div>
@@ -710,7 +712,7 @@ export function HomeShowcase({
                 href="/contacto"
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand-klein)] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[var(--brand-klein-hover)]"
               >
-                <MessageSquareText className="h-4 w-4 text-[#ff9d66]" />
+                <MessageSquareText className="h-4 w-4 text-[var(--accent-papaya)]" />
                 Escribenos
               </Link>
             </div>

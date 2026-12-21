@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #f4f3ee;
+  --bg-surface: #faf9f6;
+  --bg-elevated: #ffffff;
+  --text-primary: #0b132b;
+  --text-secondary: #334155;
+  --text-muted: #526071;
+  --border-subtle: #d6d9e0;
+  --brand-klein: #002fa7;
+  --brand-klein-hover: #00227a;
+  --accent-papaya: #ff7b2c;
+  --accent-papaya-hover: #e86618;
+  --on-brand: #ffffff;
+  color-scheme: light;
+}
+
+html.dark {
+  --bg-page: #070b14;
+  --bg-surface: #0d1526;
+  --bg-elevated: #131f38;
+  --text-primary: #faf9f6;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-subtle: #1e3a8a;
+  --brand-klein: #1d4ed8;
+  --brand-klein-hover: #2563eb;
+  --accent-papaya: #ff7b2c;
+  --accent-papaya-hover: #ff8f4d;
+  --on-brand: #ffffff;
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}

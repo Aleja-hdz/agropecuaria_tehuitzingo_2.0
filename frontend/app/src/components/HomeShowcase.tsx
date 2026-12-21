@@ -555,8 +555,7 @@ export function HomeShowcase({
           </div>
         ) : (
           <div className="rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-10 text-center text-sm text-[var(--text-muted)]">
-            No se pudieron cargar los productos. Verifica que el backend NestJS
-            esté corriendo en <code>http://localhost:3000</code>.
+            Sin productos por el momento. Vuelve más tarde para ver novedades en catálogo.
           </div>
         )}
       </section>

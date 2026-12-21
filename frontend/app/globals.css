@@ -10,8 +10,9 @@
   --border-subtle: #d6d9e0;
   --brand-klein: #002fa7;
   --brand-klein-hover: #00227a;
-  --accent-papaya: #ff7b2c;
-  --accent-papaya-hover: #e86618;
+  --accent-papaya: #ffbe1c;
+  --accent-papaya-hover: #cc9919;
+  --on-accent: #0b132b;
   --on-brand: #ffffff;
   color-scheme: light;
 }
@@ -26,8 +27,9 @@ html.dark {
   --border-subtle: #1e3a8a;
   --brand-klein: #1d4ed8;
   --brand-klein-hover: #2563eb;
-  --accent-papaya: #ff7b2c;
-  --accent-papaya-hover: #ff8f4d;
+  --accent-papaya: #f8c23b;
+  --accent-papaya-hover: #ffd15c;
+  --on-accent: #0b132b;
   --on-brand: #ffffff;
   color-scheme: dark;
 }

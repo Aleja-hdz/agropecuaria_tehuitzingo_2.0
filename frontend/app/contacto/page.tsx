@@ -33,8 +33,9 @@ const CONTACT_INFO = {
 };
 
 const businessHours = [
-  { days: "Lunes a viernes", hours: "08:00 – 19:00" },
-  { days: "Sábado y Domingo", hours: "08:30 – 16:00" },
+  { days: "Lunes a viernes", hours: "08:30 – 18:30" },
+  { days: "Sábado", hours: "08:30 – 18:00" },
+  { days: "Domingo", hours: "08:30 – 17:00" },
 ];
 
 const faqs = [
@@ -56,7 +57,7 @@ const faqs = [
   {
     question: "¿Qué horarios de atención tienen en tienda?",
     answer:
-      "Atendemos de lunes a viernes de 08:00 a 19:00 horas, y sábados y domingos de 08:30 a 16:00 horas. Estamos ubicados entre el OXXO y la tienda Mi Super Rosy.",
+      "Atendemos de lunes a viernes de 08:30 a 18:30 horas, sábados 08:30 a 18:00 horas y domingos de 08:30 a 17:00 horas. Estamos ubicados entre el OXXO y la tienda Mi Super Rosy.",
   },
   {
     question: "¿Qué hago si no encuentro una marca o presentación en el catálogo?",

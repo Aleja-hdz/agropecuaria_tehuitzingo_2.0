@@ -235,7 +235,7 @@ export default function ServiciosPage() {
                   </div>
 
                   <div className="space-y-2.5 p-6">
-                    <h3 className="text-xl font-bold text-[var(--text-primary)] group-hover:text-[var(--brand-klein)] dark:group-hover:text-[#ff9d66]">
+                    <h3 className="text-xl font-bold text-[var(--text-primary)] group-hover:text-[var(--brand-klein)] dark:group-hover:text-[var(--accent-papaya)]">
                       {srv.title}
                     </h3>
                     <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -297,7 +297,7 @@ export default function ServiciosPage() {
                 <div className="mt-4 pl-12">
                   <Link
                     href={srv.ctaHref}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[var(--brand-klein)] transition-colors hover:text-[var(--accent-papaya)] dark:text-[#ff9d66] sm:text-sm"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[var(--brand-klein)] transition-colors hover:text-[var(--accent-papaya)] dark:text-[var(--accent-papaya-hover)] sm:text-sm"
                   >
                     <span>{srv.ctaLabel}</span>
                     <ArrowRight className="h-3.5 w-3.5" />

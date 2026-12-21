@@ -140,7 +140,7 @@ export function Navbar() {
             <span className="block truncate text-sm font-bold tracking-tight text-white sm:text-base">
               Agropecuaria
             </span>
-            <span className="block truncate text-xs text-[#ff9d66] sm:text-sm">
+            <span className="block truncate text-xs text-[var(--accent-papaya)] sm:text-sm">
               Tehuitzingo
             </span>
           </span>

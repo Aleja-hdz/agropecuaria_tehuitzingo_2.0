@@ -156,6 +156,7 @@ async function CategoriasContent() {
                   src={backdropUrl}
                   alt={category.name}
                   fill
+                  loading={idx === 2 ? "eager" : undefined}
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
@@ -169,14 +170,14 @@ async function CategoriasContent() {
                       <Icon className="h-5 w-5" />
                     </span>
                     <div>
-                      <span className="block text-[11px] font-bold uppercase tracking-wider text-[#ff9d66]">
+                      <span className="block text-[11px] font-bold uppercase tracking-wider text-[var(--accent-papaya)]">
                         {subcats.length > 0
                           ? `${subcats.length} subcategorías`
                           : copy?.badge ?? "Categoría directa"}
                       </span>
                       <Link
                         href={`/productos?category=${category.slug}`}
-                        className="text-xl font-bold text-white transition-colors hover:text-[#ff9d66] sm:text-2xl"
+                        className="text-xl font-bold text-white transition-colors hover:text-[var(--accent-papaya)] sm:text-2xl"
                       >
                         {category.name}
                       </Link>
@@ -227,7 +228,7 @@ async function CategoriasContent() {
               </span>
               <Link
                 href={`/productos?category=${category.slug}`}
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--brand-klein)] transition-colors hover:text-[var(--accent-papaya)] dark:text-[#ff9d66]"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--brand-klein)] transition-colors hover:text-[var(--accent-papaya)] dark:text-[-var(--accent-papaya)]"
               >
                 <span>{copy?.ctaLabel ?? "Ver productos"}</span>
                 <ArrowRight className="h-4 w-4" />
@@ -270,7 +271,7 @@ export default function CategoriasPage() {
 
           <Link
             href="/productos"
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-[var(--brand-klein)] shadow transition-colors hover:bg-[#ff9d66] hover:text-white"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-[var(--brand-klein)] shadow transition-colors hover:bg-[var(--accent-papaya)] hover:text-white"
           >
             <span>Ver todos los productos</span>
             <ArrowRight className="h-4 w-4" />

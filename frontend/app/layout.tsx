@@ -35,7 +35,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="flex min-h-screen flex-col bg-[var(--bg-page)] text-[var(--text-primary)] antialiased">
+      <body suppressHydrationWarning className="flex min-h-screen flex-col bg-[var(--bg-page)] text-[var(--text-primary)] antialiased">
         <Navbar />
         <main className="flex-1 bg-[var(--bg-page)] text-[var(--text-primary)]">
           {children}
